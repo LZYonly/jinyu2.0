@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Playfair Display", serif;
+  --color-primary: #1A1A1A;
+  --color-accent: #7A7A6A;
+  --color-bg: #FDFDFB;
+  --color-border: #ECEBE4;
+  --color-muted: #5A5A4A;
+  --color-faded: #A0A090;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply font-sans antialiased text-primary;
+    background-color: var(--color-bg);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-light tracking-tight;
+  }
+}
+
+@layer components {
+  .section-container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-10;
+  }
+  
+  .btn-primary {
+    @apply inline-flex items-center justify-center px-8 py-3 bg-primary text-white text-[12px] font-bold tracking-widest uppercase rounded-sm hover:bg-[#2D2D2D] transition-all duration-200;
+  }
+  
+  .btn-outline {
+    @apply inline-flex items-center justify-center px-8 py-3 border-2 border-primary text-primary text-[12px] font-bold tracking-widest uppercase rounded-none hover:bg-primary hover:text-white transition-all duration-200;
+  }
+  
+  .nav-link {
+    @apply text-[13px] font-medium uppercase tracking-wider text-[#4A4A3A] hover:text-primary transition-colors duration-200;
+  }
+}
