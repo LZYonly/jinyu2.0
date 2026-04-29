@@ -1,29 +1,31 @@
 <template>
-  <header class="sticky top-0 z-50 bg-[#FDFDFB] border-b border-[#ECEBE4]">
+  <header class="sticky top-0 z-50 bg-surface/80 backdrop-blur-md border-b border-border">
     <div class="section-container">
-      <div class="flex justify-between items-center h-24">
+      <div class="flex justify-between items-center h-20 md:h-24">
         <!-- Logo -->
-        <router-link to="/" class="flex-shrink-0 flex items-center">
-          <div class="text-2xl font-bold tracking-tight text-[#1A1A1A] uppercase">Jin Yu<span class="text-[#7A7A6A]">Material</span></div>
+        <router-link to="/" class="flex-shrink-0 flex items-center group">
+          <div class="text-xl md:text-2xl font-black tracking-tighter text-primary uppercase flex items-center gap-2">
+            <span class="bg-primary text-white px-2 py-0.5 rounded-sm group-hover:bg-accent transition-colors duration-300">Jin Yu</span>
+            <span class="text-primary/70 group-hover:text-primary transition-colors duration-300">Material</span>
+          </div>
         </router-link>
 
         <!-- Desktop Menu -->
-        <nav class="hidden md:flex space-x-6 lg:space-x-8 items-center text-[13px] font-medium uppercase tracking-wider text-[#4A4A3A]">
-          <router-link to="/" class="hover:text-primary transition-colors duration-200 whitespace-nowrap" active-class="text-primary border-b-2 border-primary pb-1">{{ t('home') }}</router-link>
+        <nav class="hidden lg:flex space-x-6 xl:space-x-10 items-center">
+          <router-link to="/" class="nav-link" active-class="text-primary after:!w-full">{{ t('home') }}</router-link>
+          <router-link to="/products" class="nav-link" active-class="text-primary after:!w-full">{{ t('products') }}</router-link>
+          <router-link to="/cases" class="nav-link" active-class="text-primary after:!w-full">{{ t('cases') }}</router-link>
+          <router-link to="/application" class="nav-link" active-class="text-primary after:!w-full">{{ t('application') }}</router-link>
+          <router-link to="/news" class="nav-link" active-class="text-primary after:!w-full">{{ t('news') }}</router-link>
+          <router-link to="/about" class="nav-link" active-class="text-primary after:!w-full">{{ t('about') }}</router-link>
+          <router-link to="/contact" class="nav-link" active-class="text-primary after:!w-full">{{ t('contact') }}</router-link>
           
-          <router-link to="/products" class="hover:text-primary transition-colors duration-200 whitespace-nowrap" active-class="text-primary border-b-2 border-primary pb-1">{{ t('products') }}</router-link>
-          <router-link to="/cases" class="hover:text-primary transition-colors duration-200 whitespace-nowrap" active-class="text-primary border-b-2 border-primary pb-1">{{ t('cases') }}</router-link>
-          <router-link to="/application" class="hover:text-primary transition-colors duration-200 whitespace-nowrap" active-class="text-primary border-b-2 border-primary pb-1">{{ t('application') }}</router-link>
-          <router-link to="/news" class="hover:text-primary transition-colors duration-200 whitespace-nowrap" active-class="text-primary border-b-2 border-primary pb-1">{{ t('news') }}</router-link>
-          <router-link to="/about" class="hover:text-primary transition-colors duration-200 whitespace-nowrap" active-class="text-primary border-b-2 border-primary pb-1">{{ t('about') }}</router-link>
-          <router-link to="/contact" class="hover:text-primary transition-colors duration-200 whitespace-nowrap" active-class="text-primary border-b-2 border-primary pb-1">{{ t('contact') }}</router-link>
-          
-          <div class="flex items-center gap-4 ml-4">
+          <div class="flex items-center gap-4 ml-6 pl-6 border-l border-border">
             <!-- Language Switcher -->
-            <div class="flex items-center gap-2 text-[11px] font-semibold border border-[#ECEBE4] rounded-full px-3 py-1 bg-white">
+            <div class="flex items-center gap-3 text-[10px] font-bold tracking-widest bg-slate-100 rounded-full px-4 py-1.5 grayscale hover:grayscale-0 transition-all duration-300">
               <button v-for="lang in langs" :key="lang" @click="setLanguage(lang)" 
                       :class="['cursor-pointer hover:text-primary uppercase transition-colors', 
-                             currentLang === lang ? 'text-primary font-bold' : 'text-[#A0A090]']">
+                             currentLang === lang ? 'text-primary font-bold' : 'text-faded']">
                 {{ lang }}
               </button>
             </div>

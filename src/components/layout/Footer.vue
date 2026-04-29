@@ -1,58 +1,79 @@
 <template>
-  <footer class="bg-[#F5F4F0] text-[#4A4A3A] pt-20 pb-10 border-t border-[#ECEBE4]">
-    <div class="section-container">
-      <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+  <footer class="bg-primary text-white pt-24 pb-12 overflow-hidden relative">
+    <!-- Background Texture -->
+    <div class="absolute inset-0 opacity-5 pointer-events-none">
+      <div class="grid grid-cols-6 lg:grid-cols-12 h-full">
+        <div v-for="i in 12" :key="i" class="border-r border-white h-full"></div>
+      </div>
+    </div>
+
+    <div class="section-container relative">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-16 mb-20">
         <!-- Logo & Desc -->
-        <div class="col-span-1 md:col-span-1">
-          <span class="text-2xl font-bold tracking-tight mb-6 block text-primary uppercase">Jin Yu<span class="text-accent">Material</span></span>
-          <p class="text-[#7A7A6A] text-[13px] leading-relaxed">
-            Foshan Jin Yu Advertising Material Co., Ltd. Established 2009. ISO 9001 certified manufacturer focusing on quality, innovation, and global customer satisfaction.
+        <div class="md:col-span-1">
+          <div class="text-xl font-black tracking-tighter uppercase mb-8 flex items-center gap-2">
+            <span class="bg-accent text-primary px-2 py-0.5 rounded-sm">Jin Yu</span>
+            <span class="text-white/80">Material</span>
+          </div>
+          <p class="text-white/50 text-xs font-semibold uppercase tracking-wider leading-relaxed">
+            Foshan, Guangdong, China<br/>
+            B2B Industry Standards Since 2009<br/>
+            ISO 9001 Quality Confirmed
           </p>
         </div>
 
         <!-- Links -->
         <div>
-          <h4 class="text-primary font-bold mb-6 uppercase tracking-[0.2em] text-[11px]">{{ t('products') }}</h4>
-          <ul class="space-y-3">
-            <li><router-link to="/products" class="text-[#7A7A6A] hover:text-primary text-[13px] transition-colors">Advertising Media</router-link></li>
-            <li><router-link to="/products" class="text-[#7A7A6A] hover:text-primary text-[13px] transition-colors">Advertising Panel</router-link></li>
-            <li><router-link to="/products" class="text-[#7A7A6A] hover:text-primary text-[13px] transition-colors">Display Stand</router-link></li>
-            <li><router-link to="/products" class="text-[#7A7A6A] hover:text-primary text-[13px] transition-colors">Accessory</router-link></li>
+          <h4 class="text-accent font-black mb-10 uppercase tracking-[0.3em] text-[10px] flex items-center gap-2">
+            Core Portfolio
+            <span class="flex-1 h-px bg-white/10"></span>
+          </h4>
+          <ul class="space-y-4">
+            <li><router-link to="/products" class="text-white/60 hover:text-white text-[11px] font-bold uppercase transition-all tracking-widest">Advertising Media</router-link></li>
+            <li><router-link to="/products" class="text-white/60 hover:text-white text-[11px] font-bold uppercase transition-all tracking-widest">Architectural Panels</router-link></li>
+            <li><router-link to="/products" class="text-white/60 hover:text-white text-[11px] font-bold uppercase transition-all tracking-widest">Exhibition Gears</router-link></li>
+            <li><router-link to="/products" class="text-white/60 hover:text-white text-[11px] font-bold uppercase transition-all tracking-widest">Global Sourcing</router-link></li>
           </ul>
         </div>
 
         <div>
-          <h4 class="text-primary font-bold mb-6 uppercase tracking-[0.2em] text-[11px]">Quick Links</h4>
-          <ul class="space-y-3">
-            <li><router-link to="/cases" class="text-[#7A7A6A] hover:text-primary text-[13px] transition-colors">{{ t('cases') }}</router-link></li>
-            <li><router-link to="/news" class="text-[#7A7A6A] hover:text-primary text-[13px] transition-colors">{{ t('news') }}</router-link></li>
-            <li><router-link to="/about" class="text-[#7A7A6A] hover:text-primary text-[13px] transition-colors">{{ t('about') }}</router-link></li>
-            <li><router-link to="/contact" class="text-[#7A7A6A] hover:text-primary text-[13px] transition-colors">{{ t('contact') }}</router-link></li>
+          <h4 class="text-accent font-black mb-10 uppercase tracking-[0.3em] text-[10px] flex items-center gap-2">
+            Company
+            <span class="flex-1 h-px bg-white/10"></span>
+          </h4>
+          <ul class="space-y-4">
+            <li><router-link to="/cases" class="text-white/60 hover:text-white text-[11px] font-bold uppercase transition-all tracking-widest">{{ t('cases') }}</router-link></li>
+            <li><router-link to="/news" class="text-white/60 hover:text-white text-[11px] font-bold uppercase transition-all tracking-widest">{{ t('news') }}</router-link></li>
+            <li><router-link to="/about" class="text-white/60 hover:text-white text-[11px] font-bold uppercase transition-all tracking-widest">{{ t('about') }}</router-link></li>
+            <li><router-link to="/contact" class="text-white/60 hover:text-white text-[11px] font-bold uppercase transition-all tracking-widest">{{ t('contact') }}</router-link></li>
           </ul>
         </div>
 
         <!-- Contact Info -->
         <div>
-          <h4 class="text-primary font-bold mb-6 uppercase tracking-[0.2em] text-[11px]">{{ t('contact') }}</h4>
-          <ul class="space-y-4">
-            <li class="flex items-start space-x-3 text-[#7A7A6A] text-[13px]">
-              <MapPin class="w-4 h-4 flex-shrink-0 text-accent mt-0.5" />
-              <span>Foshan, Guangdong, China</span>
+          <h4 class="text-accent font-black mb-10 uppercase tracking-[0.3em] text-[10px] flex items-center gap-2">
+            Global Desk
+            <span class="flex-1 h-px bg-white/10"></span>
+          </h4>
+          <ul class="space-y-6">
+            <li class="flex items-start space-x-4">
+              <MapPin class="w-5 h-5 flex-shrink-0 text-accent/50 group-hover:text-accent transition-colors" />
+              <span class="text-[11px] uppercase tracking-widest font-bold text-white/70">Foshan Enterprise District, Guangdong, China</span>
             </li>
-            <li class="flex items-center space-x-3 text-[#7A7A6A] text-[13px]">
-              <Mail class="w-4 h-4 flex-shrink-0 text-accent" />
-              <span>sales@jinyumaterial.com</span>
+            <li class="flex items-center space-x-4 group cursor-pointer">
+              <Mail class="w-5 h-5 flex-shrink-0 text-accent/50 group-hover:text-accent transition-colors" />
+              <span class="text-[11px] uppercase tracking-widest font-bold text-white/70 group-hover:text-white transition-colors">sales@jinyumaterial.com</span>
             </li>
           </ul>
         </div>
       </div>
 
-      <div class="border-t border-[#ECEBE4] pt-8 flex flex-col md:flex-row justify-between items-center text-[#A0A090] text-[10px] font-medium tracking-wide uppercase">
-        <p>&copy; 2026 Foshan Jin Yu Advertising Material Co., Ltd. All rights reserved.</p>
-        <div class="flex gap-8 mt-4 md:mt-0 font-bold tracking-widest text-[#4A4A3A]">
-          <a href="#" class="hover:text-primary">Privacy Policy</a>
-          <a href="#" class="hover:text-primary">Certifications</a>
-          <a href="#" class="hover:text-primary">Global Logistics</a>
+      <div class="border-t border-white/10 pt-12 flex flex-col md:flex-row justify-between items-center text-white/30 text-[9px] font-black uppercase tracking-[0.2em]">
+        <p>&copy; 2026 Foshan Jin Yu Advertising Material. Global Logistics Integrated.</p>
+        <div class="flex gap-10 mt-6 md:mt-0">
+          <a href="#" class="hover:text-accent transition-colors">Digital Ethics</a>
+          <a href="#" class="hover:text-accent transition-colors">ISO Standards</a>
+          <a href="#" class="hover:text-accent transition-colors">Privacy</a>
         </div>
       </div>
     </div>

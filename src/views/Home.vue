@@ -1,80 +1,102 @@
 <template>
-  <div class="bg-[#FDFDFB]">
+  <div class="bg-bg">
     <!-- Hero Section -->
-    <section class="section-container relative pt-20 pb-32 flex items-center overflow-hidden">
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-12 items-center">
-        <!-- Hero Text -->
-        <div class="md:col-span-7 z-10">
-          <span class="text-[#7A7A6A] font-semibold text-xs tracking-widest uppercase mb-4 block animate-fade-in-up">Professional Advertising Materials • Since 2009</span>
-          <h1 class="text-6xl md:text-8xl font-light leading-[1.05] tracking-tight mb-8 text-[#1A1A1A]">
-            Engineering <span class="italic font-serif">Impact</span> for Global Signage
-          </h1>
-          <p class="text-[#5A5A4A] text-lg md:text-xl max-w-lg mb-10 leading-relaxed">
-            Premium advertising media and display solutions for professionals. ISO 9001 certified quality exported to Southeast Asia, Europe, and Americas.
-          </p>
-          <div class="flex gap-6">
-            <router-link to="/products" class="border-2 border-[#1A1A1A] px-10 py-4 text-[12px] font-bold tracking-widest uppercase hover:bg-primary hover:text-white transition-all">Products</router-link>
-            <router-link to="/about" class="text-[#1A1A1A] underline underline-offset-8 px-4 py-4 text-[12px] font-bold tracking-widest uppercase hover:text-accent transition-all">About Us</router-link>
+    <section class="relative pt-12 md:pt-20 pb-32 overflow-hidden">
+      <!-- Background Ornament -->
+      <div class="absolute top-0 right-0 w-1/3 h-full bg-slate-100 -z-10 translate-x-1/2 rounded-full blur-3xl opacity-50"></div>
+      
+      <div class="section-container">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+          <!-- Hero Text -->
+          <div class="lg:col-span-7 z-10">
+            <div class="flex items-center gap-3 mb-8">
+              <span class="w-12 h-px bg-accent"></span>
+              <span class="text-accent font-bold text-[10px] tracking-[0.3em] uppercase">Est. 2009 • Foshan China</span>
+            </div>
+            <h1 class="text-6xl md:text-8xl lg:text-[7.5rem] font-black leading-[0.9] tracking-tighter mb-10 text-primary">
+              Bolder <br/>
+              <span class="text-accent group">Substrates.</span><br/>
+              Better <span class="italic font-serif font-light text-muted">Ads.</span>
+            </h1>
+            <p class="text-muted text-lg md:text-xl max-w-lg mb-12 leading-relaxed font-medium">
+              Professional-grade advertising media for the global market. ISO 9001 certified quality exported to 50+ countries.
+            </p>
+            <div class="flex flex-wrap gap-6 items-center">
+              <router-link to="/products" class="btn-primary group">
+                {{ t('products') }}
+                <ArrowRight class="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
+              </router-link>
+              <router-link to="/about" class="text-primary text-[11px] font-bold tracking-[0.2em] uppercase hover:text-accent transition-colors">
+                {{ t('about') }}
+              </router-link>
+            </div>
           </div>
+          
+          <!-- Hero Image -->
+          <div class="lg:col-span-5 relative">
+            <div class="aspect-[4/5] bg-white p-4 shadow-2xl rounded-sm rotate-2 hover:rotate-0 transition-transform duration-700">
+              <img src="https://images.unsplash.com/photo-1541746972996-4e0b0f43e02a?auto=format&fit=crop&w=800&q=80" 
+                   alt="Industrial Material Production" 
+                   class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700" />
+            </div>
+            <!-- Floating Badge -->
+            <div class="absolute -bottom-10 -left-10 bg-primary text-white p-10 shadow-2xl rounded-sm">
+              <div class="text-5xl font-black mb-1">99.8%</div>
+              <div class="text-[9px] text-accent font-bold uppercase tracking-widest">Quality Assurance Rate</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats Section (More Graphical) -->
+    <section class="py-12 bg-primary text-white overflow-hidden relative">
+      <div class="absolute inset-0 opacity-10 pointer-events-none">
+        <div class="grid grid-cols-12 h-full">
+          <div v-for="i in 12" :key="i" class="border-r border-white/20 h-full"></div>
+        </div>
+      </div>
+      <div class="section-container relative">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-12 lg:gap-24">
+          <div v-for="stat in stats" :key="stat.label" class="group">
+            <div class="text-4xl lg:text-6xl font-black text-accent mb-3 tabular-nums group-hover:scale-110 transition-transform origin-left duration-500">{{ stat.value }}</div>
+            <div class="text-[10px] uppercase tracking-[0.2em] text-white/50 font-bold">{{ stat.label }}</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selected Products Showcase -->
+    <section class="py-32 bg-bg">
+      <div class="section-container">
+        <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
+          <div class="max-w-xl">
+            <div class="text-accent font-bold text-[10px] tracking-[0.3em] uppercase mb-4">Featured Selection</div>
+            <h2 class="text-5xl md:text-6xl font-black text-primary leading-tight">Elite B2B <br/>Material <span class="italic font-serif font-light text-muted">Solutions</span></h2>
+          </div>
+          <router-link to="/products" class="btn-outline group">
+            {{ t('more') }}
+            <ArrowUpRight class="w-4 h-4 ml-2 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+          </router-link>
         </div>
         
-        <!-- Hero Image with Theme Style -->
-        <div class="md:col-span-5 relative hidden md:block">
-          <div class="aspect-[4/5] bg-[#F5F4F0] rounded-tl-[120px] overflow-hidden border border-[#ECEBE4]">
-            <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80" 
-                 alt="Industrial Architecture" 
-                 class="w-full h-full object-cover opacity-80 mix-blend-multiply transition-transform duration-1000 hover:scale-105" />
-          </div>
-          <!-- Floating Badge -->
-          <div class="absolute -bottom-6 -left-6 bg-white p-6 shadow-xl border border-[#ECEBE4] max-w-[200px] animate-fade-in-up">
-            <div class="text-4xl font-serif italic mb-1 text-primary">99.8%</div>
-            <div class="text-[10px] text-[#7A7A6A] uppercase tracking-widest font-bold">In-Time Compliance</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Category Highlights (Integrated with theme layout) -->
-    <section class="section-container border-t border-[#ECEBE4] py-16">
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-12">
-        <div v-for="scene in scenes" :key="scene.title" class="border-t border-[#ECEBE4] pt-8 group cursor-pointer">
-          <h3 class="text-[11px] font-bold uppercase tracking-widest mb-3 text-primary group-hover:text-accent transition-colors">{{ scene.title }}</h3>
-          <p class="text-xs text-[#7A7A6A] leading-relaxed">{{ scene.desc }}</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Stats Section (Minimal) -->
-    <section class="py-24 bg-[#F5F4F0] border-y border-[#ECEBE4]">
-      <div class="section-container">
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-12">
-          <div v-for="stat in stats" :key="stat.label" class="text-center md:text-left">
-            <div class="text-4xl font-serif italic text-primary mb-2">{{ stat.value }}</div>
-            <div class="text-[10px] uppercase tracking-widest text-[#7A7A6A] font-bold">{{ stat.label }}</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Selected Work Showcase -->
-    <section class="py-32 bg-[#FDFDFB]">
-      <div class="section-container">
-        <div class="flex flex-col md:flex-row justify-between items-baseline mb-20">
-          <div>
-            <h2 class="text-4xl font-light mb-4">{{ t('products') }}</h2>
-            <div class="h-0.5 w-16 bg-[#7A7A6A]"></div>
-          </div>
-          <router-link to="/products" class="text-[#1A1A1A] text-[11px] font-bold uppercase tracking-widest border-b border-[#1A1A1A] pb-1 mt-6 md:mt-0">{{ t('more') }}</router-link>
-        </div>
-        
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-1 grid-rows-1 md:h-[600px] border border-[#ECEBE4] p-1 bg-[#ECEBE4]">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
           <div v-for="(product, idx) in products" :key="product.id" 
-               :class="['group relative overflow-hidden bg-white', idx === 0 ? 'md:col-span-1' : '']">
-            <img :src="product.image" :alt="product.name" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700 opacity-90 group-hover:opacity-100 group-hover:scale-110" />
-            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex flex-col justify-end p-10 translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
-              <span class="text-[9px] uppercase tracking-widest text-[#7A7A6A] font-bold mb-2">{{ product.category }}</span>
-              <h3 class="text-white text-xl font-medium mb-6">{{ product.name }}</h3>
-              <router-link :to="'/products/' + product.id" class="text-white text-[10px] font-bold border-b border-white pb-1 w-max">{{ t('more') }}</router-link>
+               class="group relative bg-white border border-border p-6 hover:shadow-xl transition-all duration-500 overflow-hidden">
+            <div class="aspect-[4/3] overflow-hidden mb-8 relative">
+              <img :src="product.image" :alt="product.name" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110 grayscale group-hover:grayscale-0" />
+              <div class="absolute top-4 left-4 bg-primary text-white text-[9px] font-bold px-3 py-1 uppercase tracking-widest">{{ product.category }}</div>
+            </div>
+            <div class="space-y-4">
+              <h3 class="text-2xl font-bold text-primary group-hover:text-accent transition-colors">{{ product.name }}</h3>
+              <p class="text-muted text-sm leading-relaxed line-clamp-2">{{ product.description }}</p>
+              <div class="pt-6 border-t border-border flex justify-between items-center text-[10px] font-bold uppercase tracking-widest">
+                <span class="text-faded">Model #{{ 2024 + idx }}</span>
+                <router-link :to="'/products/' + product.id" class="text-primary hover:text-accent transition-colors inline-flex items-center">
+                  {{ t('more') }}
+                  <ArrowRight class="w-3 h-3 ml-1" />
+                </router-link>
+              </div>
             </div>
           </div>
         </div>
@@ -87,6 +109,7 @@
 import { ref, onMounted } from 'vue';
 import { useI18n } from '../assets/i18n';
 import { mockApi } from '../api/service';
+import { ArrowRight, ArrowUpRight } from 'lucide-vue-next';
 
 const { t } = useI18n();
 const products = ref<any[]>([]);
